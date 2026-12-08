@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IG Closed Maker | BY @sefi</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+:root {
+  --bg:#f3f3f3;--card:#fff;--text:#171717;
+  --muted:#777;--line:#e5e5e5;
+}
+body.dark {
+  --bg:#101010;--card:#1d1d1d;--text:#fff;
+  --muted:#aaa;--line:#383838;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;padding:18px;background:var(--bg);
+  color:var(--text);font-family:Arial,sans-serif;
+}
+header{text-align:center;margin-bottom:20px}
+header h2{margin:5px}
+header small{color:var(--muted)}
+.controls{
+  max-width:460px;margin:0 auto 20px;
+  padding:15px;background:var(--card);
+  border-radius:14px;display:grid;gap:10px;
+}
+input,button{
+  width:100%;padding:12px;border-radius:9px;
+  border:1px solid var(--line);
+  background:var(--bg);color:var(--text);
+}
+button{background:#222;color:white;font-weight:bold}
+#preview{
+  max-width:430px;width:100%;margin:auto;
+  padding:18px;background:var(--card);
+  border:1px solid var(--line);border-radius:15px;
+}
+.top{
+  display:flex;justify-content:space-between;
+  padding-bottom:15px;border-bottom:1px solid var(--line);
+}
+.status{
+  margin:16px 0;padding:13px;border-radius:9px;
+  background:#d9f8e3;color:#176c36;font-weight:bold;
+}
+.profile{display:flex;align-items:center;gap:12px;margin:18px 0}
+.avatar{
+  width:48px;height:48px;border-radius:50%;
+  object-fit:cover;background:#aaa;
+}
+.username{font-weight:bold}
+.time{font-size:12px;color:var(--muted);margin-top:5px}
+.content{
+  border:1px solid var(--line);
+  border-radius:12px;padding:15px;line-height:1.5;
+}
+.demo{
+  text-align:center;color:#c27a19;
+  font-size:11px;font-weight:bold;margin-top:18px;
+}
+.bottom{
+  display:flex;justify-content:space-around;
+  align-items:center;border-top:1px solid var(--line);
+  margin-top:18px;padding-top:15px;color:var(--muted);
+}
+.bottom img{
+  width:25px;height:25px;border-radius:50%;object-fit:cover;
+}
+@media(max-width:380px){
+  body{padding:10px}#preview{padding:13px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h2>IG CLOSED MAKER</h2>
+  <small>BY @sefi</small>
+</header>
+
+<section class="controls">
+  <input id="usernameInput" placeholder="Username" value="instagram_user">
+  <input id="timeInput" placeholder="Time" value="2h">
+  <input id="reasonInput" placeholder="Reason" value="Community Guidelines">
+
+  <label>Main profile picture</label>
+  <input type="file" accept="image/*" onchange="uploadImage(event,'mainAvatar')">
+
+  <label>Corner profile picture</label>
+  <input type="file" accept="image/*" onchange="uploadImage(event,'cornerAvatar')">
+
+  <button onclick="toggleTheme()">Light / Dark Mode</button>
+  <button onclick="exportImage()">Export PNG</button>
+</section>
+
+<main id="preview">
+  <div class="top">
+    <span>‹</span><strong>Report</strong><span>•••</span>
+  </div>
+
+  <div class="status">✓ Demo status: Closed</div>
+
+  <div class="profile">
+    <img class="avatar" id="mainAvatar"
+    src="https://placehold.co/100x100?text=User">
+    <div>
+      <div class="username" id="usernameDisplay">instagram_user</div>
+      <div class="time" id="timeDisplay">2h</div>
+    </div>
+  </div>
+
+  <div class="content">
+    <h3>Report information</h3>
+    <p>This is a demonstration of a report-result interface.</p>
+    <p><b>Reason:</b> <span id="reasonDisplay">Community Guidelines</span></p>
+    <p>This mockup does not connect to Instagram or submit reports.</p>
+  </div>
+
+  <div class="demo">DEMO MOCKUP · NOT AN INSTAGRAM NOTICE</div>
+
+  <div class="bottom">
+    <span>⌂</span><span>⌕</span><span>＋</span><span>♡</span>
+    <img id="cornerAvatar" src="https://placehold.co/100x100?text=User">
+  </div>
+</main>
+
+<script>
+const usernameInput=document.getElementById('usernameInput');
+const timeInput=document.getElementById('timeInput');
+const reasonInput=document.getElementById('reasonInput');
+
+usernameInput.addEventListener('input',()=>{
+  document.getElementById('usernameDisplay').textContent=usernameInput.value;
+});
+timeInput.addEventListener('input',()=>{
+  document.getElementById('timeDisplay').textContent=timeInput.value;
+});
+reasonInput.addEventListener('input',()=>{
+  document.getElementById('reasonDisplay').textContent=reasonInput.value;
+});
+
+function uploadImage(event,id){
+  const file=event.target.files[0];
+  if(!file)return;
+  const reader=new FileReader();
+  reader.onload=e=>document.getElementById(id).src=e.target.result;
+  reader.readAsDataURL(file);
+}
+
+function toggleTheme(){
+  document.body.classList.toggle('dark');
+}
+
+function exportImage(){
+  if(!window.html2canvas){
+    alert('Please check your internet connection and try again.');
+    return;
+  }
+  html2canvas(document.getElementById('preview'),{scale:2})
+  .then(canvas=>{
+    const link=document.createElement('a');
+    link.download='ig-closed-demo.png';
+    link.href=canvas.toDataURL('image/png');
+    link.click();
+  });
+}
+</script>
+</body>
+</html>
